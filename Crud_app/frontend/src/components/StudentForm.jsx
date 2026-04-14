@@ -38,7 +38,7 @@ function StudentForm({ onSubmit, editingStudent, onCancelEdit }) {
   return (
     <div className="card">
       <h2 className="subtitle">
-        {editingStudent ? "✏️ Update Student" : "➕ Add Student"}
+        {editingStudent ? " Update Student" : " Add Student"}
       </h2>
 
       <form onSubmit={handleSubmit}>
