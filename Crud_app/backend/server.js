@@ -1,27 +1,26 @@
 // server.js - Express App Entry Point
-// This is the main file that starts the backend server.
-// It sets up middleware, connects to MongoDB, and registers routes.
+// Starts the backend server, connects to MongoDB, and registers all routes.
+
+require("dotenv").config(); // load .env variables (JWT_SECRET, etc.)
 
 const express = require("express");
 const cors = require("cors");
 const connectDB = require("./config/db");
 const studentRoutes = require("./routes/studentRoutes");
+const authRoutes = require("./routes/authRoutes");
 
 const app = express();
 
 // ─── MIDDLEWARE ───────────────────────────────────────────────────────────────
-// cors()         → allows the React frontend (port 3000) to call this API (port 5000)
-// express.json() → parses incoming JSON request bodies so we can read req.body
-app.use(cors());
-app.use(express.json());
+app.use(cors());           // allow requests from React frontend (port 3000)
+app.use(express.json());   // parse JSON request bodies
 
 // ─── DATABASE ─────────────────────────────────────────────────────────────────
-connectDB(); // connect to MongoDB before handling any requests
+connectDB();
 
 // ─── ROUTES ───────────────────────────────────────────────────────────────────
-// All student-related routes are prefixed with /students
-// e.g. POST /students/add, GET /students/all, etc.
-app.use("/students", studentRoutes);
+app.use("/auth", authRoutes);         // POST /auth/register, POST /auth/login
+app.use("/students", studentRoutes);  // protected CRUD routes
 
 // ─── START SERVER ─────────────────────────────────────────────────────────────
 const PORT = 5000;

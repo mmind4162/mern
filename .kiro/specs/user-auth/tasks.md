@@ -18,7 +18,7 @@ Add JWT-based login/signup authentication to the existing MERN Student CRUD app.
     - _Requirements: 1.1, 1.2_
 
 - [ ] 3. Implement the auth controller and routes
-  - [-] 3.1 Create `Crud_app/backend/controllers/authController.js`
+  - [x] 3.1 Create `Crud_app/backend/controllers/authController.js`
     - Implement `register`: validate required fields (400), check duplicate email (409), hash password with bcryptjs, save User, return 201 + signed JWT
     - Implement `login`: validate required fields (400), find user by email (401 if not found), compare password hash (401 if mismatch), return 200 + signed JWT with 7-day expiry
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 2.1, 2.2, 2.3, 2.4, 2.5_
@@ -50,13 +50,13 @@ Add JWT-based login/signup authentication to the existing MERN Student CRUD app.
     - `login` returns 200 + JWT on valid credentials
     - _Requirements: 1.1, 1.3, 1.4, 1.5, 2.1, 2.2, 2.3, 2.4, 2.5_
 
-  - [ ] 3.6 Create `Crud_app/backend/routes/authRoutes.js`
+  - [x] 3.6 Create `Crud_app/backend/routes/authRoutes.js`
     - Mount `POST /register` → `authController.register`
     - Mount `POST /login` → `authController.login`
     - _Requirements: 1.1, 2.1_
 
 - [ ] 4. Implement the JWT protect middleware
-  - [ ] 4.1 Create `Crud_app/backend/middleware/authMiddleware.js`
+  - [x] 4.1 Create `Crud_app/backend/middleware/authMiddleware.js`
     - Export `protect` function: read `Authorization` header, expect `Bearer <token>` format
     - Call `jwt.verify()` with `JWT_SECRET`; on success attach decoded payload to `req.user` and call `next()`
     - Return 401 with descriptive message when header is missing or token is invalid/expired
@@ -81,11 +81,11 @@ Add JWT-based login/signup authentication to the existing MERN Student CRUD app.
     - _Requirements: 5.1, 5.2, 5.3, 5.4_
 
 - [ ] 5. Wire auth routes and protect middleware into the Express server
-  - [ ] 5.1 Update `Crud_app/backend/server.js`
+  - [x] 5.1 Update `Crud_app/backend/server.js`
     - Import and mount `authRoutes` at `/auth`
     - _Requirements: 1.1, 2.1_
 
-  - [ ] 5.2 Update `Crud_app/backend/routes/studentRoutes.js`
+  - [x] 5.2 Update `Crud_app/backend/routes/studentRoutes.js`
     - Import `protect` from `authMiddleware.js`
     - Apply `protect` middleware to all four student routes (`/add`, `/all`, `/update/:id`, `/delete/:id`)
     - _Requirements: 5.5_
@@ -98,20 +98,20 @@ Add JWT-based login/signup authentication to the existing MERN Student CRUD app.
   - _Requirements: 3.1, 3.2_
 
 - [ ] 8. Create AuthContext
-  - [ ] 8.1 Create `Crud_app/frontend/src/context/AuthContext.jsx`
+  - [x] 8.1 Create `Crud_app/frontend/src/context/AuthContext.jsx`
     - Create a React Context with `token` state (initialised from `localStorage.getItem("token")`)
     - Expose `login(token)` (saves to localStorage + updates state) and `logout()` (removes from localStorage + clears state) via context value
     - Export `AuthProvider` and `useAuth` hook
     - _Requirements: 1.7, 2.7, 4.2_
 
 - [ ] 9. Create PrivateRoute component
-  - [ ] 9.1 Create `Crud_app/frontend/src/components/PrivateRoute.jsx`
+  - [x] 9.1 Create `Crud_app/frontend/src/components/PrivateRoute.jsx`
     - Read `token` from `AuthContext`
     - If token exists render children; otherwise redirect to `/login`
     - _Requirements: 3.1, 3.2, 3.3_
 
 - [ ] 10. Create Login and Signup pages
-  - [ ] 10.1 Create `Crud_app/frontend/src/api/authApi.js`
+  - [-] 10.1 Create `Crud_app/frontend/src/api/authApi.js`
     - Export `loginUser(email, password)` → `POST /auth/login`
     - Export `registerUser(username, email, password)` → `POST /auth/register`
     - _Requirements: 1.7, 2.7_
