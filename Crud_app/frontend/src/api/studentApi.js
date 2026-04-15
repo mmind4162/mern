@@ -1,21 +1,31 @@
-// studentApi.js - API Helper Functions
-// These are thin wrappers around Axios.
-// Instead of writing axios.get(...) everywhere in components,
-// we call these named functions — cleaner and easier to maintain.
+// studentApi.js - Student API Calls
+// All requests now include the JWT token in the Authorization header.
+// The backend's protect middleware checks this token on every request.
 
 import axios from "axios";
 
-// Base URL of our Express backend
 const BASE_URL = "http://localhost:5000/students";
 
-// Add a new student
-export const addStudent = (data) => axios.post(`${BASE_URL}/add`, data);
+// Helper: reads the token from localStorage and returns it as an Axios config object
+// This is attached to every request so the backend knows who is making the call
+const authHeader = () => ({
+  headers: {
+    Authorization: `Bearer ${localStorage.getItem("token")}`,
+  },
+});
 
-// Get all students
-export const getStudents = () => axios.get(`${BASE_URL}/all`);
+// Add a new student (protected)
+export const addStudent = (data) =>
+  axios.post(`${BASE_URL}/add`, data, authHeader());
 
-// Update a student by id
-export const updateStudent = (id, data) => axios.put(`${BASE_URL}/update/${id}`, data);
+// Get all students (protected)
+export const getStudents = () =>
+  axios.get(`${BASE_URL}/all`, authHeader());
 
-// Delete a student by id
-export const deleteStudent = (id) => axios.delete(`${BASE_URL}/delete/${id}`);
+// Update a student by id (protected)
+export const updateStudent = (id, data) =>
+  axios.put(`${BASE_URL}/update/${id}`, data, authHeader());
+
+// Delete a student by id (protected)
+export const deleteStudent = (id) =>
+  axios.delete(`${BASE_URL}/delete/${id}`, authHeader());

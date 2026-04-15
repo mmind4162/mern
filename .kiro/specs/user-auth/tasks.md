@@ -111,19 +111,19 @@ Add JWT-based login/signup authentication to the existing MERN Student CRUD app.
     - _Requirements: 3.1, 3.2, 3.3_
 
 - [ ] 10. Create Login and Signup pages
-  - [-] 10.1 Create `Crud_app/frontend/src/api/authApi.js`
+  - [x] 10.1 Create `Crud_app/frontend/src/api/authApi.js`
     - Export `loginUser(email, password)` → `POST /auth/login`
     - Export `registerUser(username, email, password)` → `POST /auth/register`
     - _Requirements: 1.7, 2.7_
 
-  - [ ] 10.2 Create `Crud_app/frontend/src/pages/Login.jsx`
+  - [x] 10.2 Create `Crud_app/frontend/src/pages/Login.jsx`
     - Render form with email + password fields and a submit button
     - On submit call `loginUser`, on success call `login(token)` from context and navigate to `/`
     - On error display `err.response.data.message` below the form
     - If token already present in context redirect straight to `/`
     - _Requirements: 2.6, 2.7, 2.8, 2.9, 3.4_
 
-  - [ ] 10.3 Create `Crud_app/frontend/src/pages/Signup.jsx`
+  - [x] 10.3 Create `Crud_app/frontend/src/pages/Signup.jsx`
     - Render form with username + email + password fields and a submit button
     - On submit call `registerUser`, on success call `login(token)` from context and navigate to `/`
     - On error display `err.response.data.message` below the form
@@ -131,12 +131,12 @@ Add JWT-based login/signup authentication to the existing MERN Student CRUD app.
     - _Requirements: 1.6, 1.7, 1.8, 1.9, 3.4_
 
 - [ ] 11. Update studentApi.js and App.jsx
-  - [ ] 11.1 Update `Crud_app/frontend/src/api/studentApi.js`
+  - [x] 11.1 Update `Crud_app/frontend/src/api/studentApi.js`
     - Add `authHeader()` helper that reads `localStorage.getItem("token")` and returns `{ headers: { Authorization: \`Bearer \${token}\` } }`
     - Pass `authHeader()` to every Axios call (`getStudents`, `addStudent`, `updateStudent`, `deleteStudent`)
     - _Requirements: 5.6_
 
-  - [ ] 11.2 Update `Crud_app/frontend/src/App.jsx`
+  - [x] 11.2 Update `Crud_app/frontend/src/App.jsx`
     - Wrap the app in `<AuthProvider>` and `<BrowserRouter>`
     - Add a Logout button visible on the Dashboard; on click call `logout()` from context and navigate to `/login`
     - Define routes: `/` → `<PrivateRoute><Dashboard /></PrivateRoute>`, `/login` → `<Login />`, `/signup` → `<Signup />`
