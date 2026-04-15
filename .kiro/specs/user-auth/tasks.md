@@ -6,19 +6,19 @@ Add JWT-based login/signup authentication to the existing MERN Student CRUD app.
 
 ## Tasks
 
-- [-] 1. Set up backend auth dependencies and environment config
+- [x] 1. Set up backend auth dependencies and environment config
   - Install `bcryptjs` and `jsonwebtoken` in `Crud_app/backend`
   - Add `JWT_SECRET` variable to `.env` (create if missing) in `Crud_app/backend`
   - _Requirements: 1.5, 2.4_
 
 - [ ] 2. Create the User model
-  - [ ] 2.1 Create `Crud_app/backend/models/User.js`
+  - [x] 2.1 Create `Crud_app/backend/models/User.js`
     - Define Mongoose schema with `username` (String, required), `email` (String, required, unique), `password` (String, required)
     - Export the model
     - _Requirements: 1.1, 1.2_
 
 - [ ] 3. Implement the auth controller and routes
-  - [ ] 3.1 Create `Crud_app/backend/controllers/authController.js`
+  - [-] 3.1 Create `Crud_app/backend/controllers/authController.js`
     - Implement `register`: validate required fields (400), check duplicate email (409), hash password with bcryptjs, save User, return 201 + signed JWT
     - Implement `login`: validate required fields (400), find user by email (401 if not found), compare password hash (401 if mismatch), return 200 + signed JWT with 7-day expiry
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 2.1, 2.2, 2.3, 2.4, 2.5_
